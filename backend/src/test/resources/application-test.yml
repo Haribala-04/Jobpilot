@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:jobpilot;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+app:
+  jwt:
+    secret: test-secret-test-secret-test-secret-123456
+  jobs:
+    scheduler-enabled: false
+  storage:
+    resume-dir: ./target/test-resumes
+  dev-mode: true

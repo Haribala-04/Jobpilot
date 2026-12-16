@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+application-local.yml
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+backend/target/
+backend/data/
+frontend/node_modules/
+frontend/dist/
+local-settings.bat

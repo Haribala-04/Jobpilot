@@ -1,0 +1,5 @@
+package com.jobpilot.enums;
+
+public enum VerificationStatus {
+    VERIFIED_OFFICIAL, VERIFIED_ATS, THIRD_PARTY, UNVERIFIED, EXPIRED, UNAVAILABLE, VERIFICATION_FAILED
+}

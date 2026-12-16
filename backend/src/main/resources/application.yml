@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: jobpilot
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jobpilot?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:jobpilot_user}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:}            # REQUIRED: at least 32 characters. Never commit a real value.
+    expiration-minutes: 120
+  admin-bootstrap:
+    email: ${ADMIN_EMAIL:}            # optional: creates the first admin on startup if both are set
+    password: ${ADMIN_PASSWORD:}
+  dev-mode: ${APP_DEV_MODE:false}     # true => forgot-password response includes the reset token (no email server yet)
+  storage:
+    resume-dir: ${RESUME_DIR:./data/resumes}
+  jobs:
+    collection-cron: "0 0 */6 * * *"      # every 6 hours
+    reverify-cron: "0 30 2 * * *"         # daily 02:30
+    scheduler-enabled: ${SCHEDULER_ENABLED:true}
+    http-timeout-seconds: 12
+    stale-after-misses: 2                 # runs a job can be missing before it is marked UNAVAILABLE
+  verification:
+    approved-ats-domains: greenhouse.io,lever.co,ashbyhq.com,workable.com,smartrecruiters.com
+  matching:
+    weights:
+      required-skills: 40
+      preferred-skills: 10
+      role-relevance: 15
+      experience: 10
+      education: 5
+      location: 10
+      work-mode: 5
+      salary: 5
+    not-eligible-cap: 40
+    strong-threshold: 75
+    good-threshold: 55
